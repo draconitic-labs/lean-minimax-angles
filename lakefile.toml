@@ -1,0 +1,15 @@
+name = "minimax_angles"
+defaultTargets = ["Minimax"]
+
+[[require]]
+name = "Erdos504Sendov"
+git = "https://github.com/yooeonwoo/erdos-504-sendov-lean"
+rev = "6337ae271a3150a90953e281a066e7e88f03abed"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Minimax"
