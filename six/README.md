@@ -49,6 +49,21 @@ sha256sum c27.cnf
 
 The header is `p cnf 13250 240830`. The SHA-256 digest is `f57d846f9583c00027395e705bb4aa83629d9df5a0b9ed0c5a433ebbb836de31`.
 
+### Verify the published certificate
+
+The [six-v1 release](https://github.com/draconitic-labs/lean-minimax-angles/releases/tag/six-v1) contains a trimmed binary LRAT proof. The download is 1,552,901,084 bytes. To verify it with [lrat_isa](https://github.com/lammich/lrat_isa/tree/99b832b501f473f7890f20b99755b5ace86eae48) after generating `c27.cnf` above, run the following commands in Bash.
+
+```bash
+set -e -o pipefail
+curl -fL -o r27.lrat.xz https://github.com/draconitic-labs/lean-minimax-angles/releases/download/six-v1/r27.lrat.xz
+echo '4f604f7b7dee8bfe9f664c1a3a443f5d51d6650e5c8d2efa94f7839fa258cbb0  r27.lrat.xz' | sha256sum -c -
+xz -dc r27.lrat.xz | lrat_isa c27.cnf
+```
+
+Expect `s VERIFIED UNSAT`. Streaming the certificate skips writing the 3,472,337,741-byte uncompressed proof to disk. Its uncompressed SHA-256 digest is `adcfb2d80cd05c0f149c166fd25c55933b101146c18395804abf8ef548da7af3`.
+
+### Regenerate the proof locally
+
 To produce a fresh certificate, use [CaDiCaL](https://github.com/arminbiere/cadical) with binary LRAT output. The following example uses Bash and checks for exit status 20, meaning unsatisfiable.
 
 ```bash
