@@ -1,0 +1,328 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scale=0.93]{tgheros}
+\usepackage{amsmath,amssymb,microtype,booktabs,tikz}
+\usepackage[letterpaper,top=1.02in,bottom=1in,left=1.06in,right=1.06in,headheight=24pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162B3C}
+\definecolor{blue}{HTML}{146B6C}
+\definecolor{warm}{HTML}{AB4221}
+\definecolor{graytext}{HTML}{536575}
+\definecolor{rulegray}{HTML}{BEC9CB}
+\hypersetup{pdftitle={Minimax angles for 33 through 64 points},colorlinks=true,urlcolor=blue,linkcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{graytext}DISCRETE GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{graytext}MINIMAX ANGLES}
+\fancyfoot[R]{\sffamily\small\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\heading}[2]{\noindent{\sffamily\bfseries\color{blue}\large #1\hspace{.65em}}{\sffamily\bfseries\Large #2}\par\smallskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{blue}#1}\par\nobreak}
+\newcommand{\figcap}[1]{\par\noindent{\small\color{graytext}#1}\par}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\newcommand{\targetB}{27}
+\newcommand{\lowB}{41}
+\newcommand{\variablesB}{13,250}
+\newcommand{\clausesB}{240,830}
+\newcommand{\totalA}{703,440,432}
+\newcommand{\testsA}{2,399,326}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\LARGE Minimax angles for 33 through 64 points}\par
+{\sffamily\color{graytext}Erdős problem 504 \quad $\cdot$ \quad The sixth dyadic interval}\par
+\medskip
+
+Take a finite set $P$ of distinct points in the Euclidean plane and put
+\[
+    A(P)=\max_{x,y,z\text{ distinct in }P}\angle xyz,\qquad
+    \alpha_N=\inf_{|P|=N} A(P).
+\]
+An angle lies in $[0,\pi]$. A collinear triple has an angle of $\pi$.
+
+\textbf{Theorem.} The following lower bounds on the largest angle are sharp.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Number of points & $\alpha_N$ & Degrees\\
+\midrule
+$33\le N\le40$ & $9\pi/11$ & $147.\overline{27}^{\circ}$\\
+$\lowB\le N\le64$ & $5\pi/6$ & $150^\circ$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These values agree with Sendov's formula [1]. A difficulty with the general lower-bound argument is recorded in [2]. We give a finite proof for the stated ranges. The constructions for the upper bounds are known [2]. The result for 17 to 32 points in [3] is independent of the proof here.
+
+\topic{Two exclusions}
+Use units of $\pi/T$ for directions modulo $2T$. To contradict a lower bound we would need a set satisfying $A(P)<(1-b/T)\pi$. We use $(T,b)=(11,2)$ and $(6,1)$. At each vertex a sign on the circle of directions changes one, three or five times per half-turn. Write $n_k$ for the number of vertices with $k$ changes. We will show
+\[
+\begin{array}{c|ccc|c}
+ (T,b)& n_1 & n_3 & n_5 & |P|\\
+ \hline
+ (11,2)&\le10&\le20&\le2&\le32\\
+ (6,1)&\le11&\le\the\numexpr\targetB-1\relax&\le3&\le\the\numexpr\lowB-1\relax .
+\end{array}
+\]
+The outer two columns of bounds follow from geometry. For the middle one we use a comparison of crossing times in a rotating projection. In the first case an exhaustive search tests families of 21 words. In the second case a Boolean formula for $\targetB$ words has a checkable refutation.
+
+Deleting points cannot increase $A(P)$. The two exclusions therefore suffice for the lower bounds over the full stated ranges.
+
+\newpage
+\heading{1}{A circular sign function at each vertex}
+
+At $v\in P$ put a plus mark in the direction of each $v\to w$, $w\ne v$, and a minus mark in its opposite direction. Every plus is at circular distance strictly greater than $b$ from every minus. For two different neighbors this is the angle hypothesis, and for a single one it follows from $T>b$.
+
+Extend the signs through each intervening gap, changing sign at the midpoint if its endpoints differ. Denote the resulting function by $s_v$. Then
+\[
+ s_v(t+T)=-s_v(t).
+\]
+Every mark has distance greater than $b/2$ to every change. Each run of constant sign contains a mark, so consecutive changes are more than $b$ apart. Hence the number $k(v)$ of changes in a half-turn is odd and strictly less than $T/b$. We need only $1,3,5$.
+
+\begin{center}
+\begin{tikzpicture}[x=.5cm,y=1cm]
+\foreach \start/\stop/\shade in {0/3/blue,3/5.7/warm,5.7/8/blue,8/11/warm,11/13.7/blue,13.7/16/warm} {
+  \draw[\shade,line width=2pt] (\start,0)--(\stop,0);
+}
+\foreach \q/\sym/\shade in {.9/+/blue,2.2/+/blue,3.8/-/warm,4.8/-/warm,6.6/+/blue,7.1/+/blue,8.9/-/warm,10.2/-/warm,11.8/+/blue,12.8/+/blue,14.6/-/warm,15.1/-/warm}{
+  \fill[\shade] (\q,0) circle (1.8pt);
+  \node[\shade] at (\q,.3) {$\sym$};
+}
+\foreach \q in {0,3,5.7,8,11,13.7,16} {
+ \draw[ink] (\q,-.14)--(\q,.14);
+}
+\draw[<->,graytext] (0,-.35)--node[fill=white,inner sep=2pt]{\small half-turn}(8,-.35);
+\draw[<->,graytext] (8,-.35)--node[fill=white,inner sep=2pt]{\small half-turn}(16,-.35);
+\end{tikzpicture}
+\end{center}
+\figcap{A three-change pattern unrolled. Each mark recurs with the opposite sign half a turn later. Vertical ticks separate the runs.}
+
+\topic{The vertices with one change}
+Exactly the hull vertices have all outgoing rays in some open semicircle. This property is equivalent to $k(v)=1$. Indeed, one change per half-turn gives a single open plus semicircle, and in the converse direction all plus marks lie in one semicircle and all minus marks in the other. There are no collinear triples, so the hull is a strictly convex polygon. Its exterior angles are greater than $b$ and sum to $2T$. Thus $n_1<2T/b$.
+
+\topic{The length of a marked arc}
+Take a directed arc of length $0<g<T$ from a mark to another mark at $v$, crossing $r$ changes. With one mark from each intermediate run, consecutive selected marks are unlike. This gives $g>br$, including the immediate case $r=0$. The remaining arc up to the antipode of the first mark has $k(v)-r$ changes. Applying the same argument to that arc gives
+\[
+                       br<g<br+T-bk(v).                         \tag{1}
+\]
+
+\newpage
+\heading{2}{An obstruction to five changes}
+
+Suppose $k(v)=5$. In both cases $T-5b=1$. Formula (1) places every such $g$ in $(br,br+1)$, with $r$ even for equal signs and odd for unlike signs.
+
+\topic{When $T=11$ there are at most two such vertices}
+Otherwise take a triangle of three of them. The exterior angle $g$ at each vertex joins the direction of the incoming edge to that of the outgoing edge, hence a minus to a plus. Traversing the triangle counterclockwise, the exterior angles sum to $22$. If the associated odd counts are $r_1,r_2,r_3$, we have
+\[
+              0<22-2(r_1+r_2+r_3)<3.
+\]
+The middle expression is divisible by four. This is impossible.
+
+\topic{When $T=6$ there are at most three}
+Reduce each edge direction modulo $2$. Its residue is independent of orientation because reversing an edge adds $6$. We obtain a circle of circumference two on which the residues of the three edges of any triangle of five-change vertices cannot lie in a semicircle.
+
+Indeed, in counterclockwise traversal the three positive turns each lie in $(1,2)$ modulo $2$. Their representatives in this interval sum to an even integer strictly between $3$ and $6$, hence to $4$. Reversing the order of residues gives three successive gaps each less than $1$ and summing to $2$, proving the assertion.
+
+Now suppose four such vertices exist. Choose a hull vertex $v$ of these four, with the other vertices $a,b,c$ in increasing order of direction from $v$ within an arc of length less than $6$. The three pairwise angles there join plus marks. Their positive differences lie in $(0,1)$ modulo $2$, so we can lift the residues to
+\[
+                   r_a<r_b<r_c<r_a+1.
+\]
+For $x$ earlier than $y$, the residue of $xy$ must lie in $(r_x+1,r_y+1)$ modulo $2$, since otherwise the three residues for $vxy$ fit in a semicircle.
+
+\begin{center}
+\begin{tikzpicture}[x=5.2cm,y=1cm]
+\draw[graytext,->] (-.04,0)--(2.045,0);
+\foreach \q/\sym in {.11/a,.32/b,.68/c}{
+  \fill[blue] (\q,0) circle(2.2pt);
+  \node[blue] at (\q,.29) {$r_{\sym}$};
+  \draw[graytext,densely dotted](1+\q,-.28)--(1+\q,.52);
+}
+\draw[warm,line width=1.25pt] (1.11,.22)--node[above,inner sep=1pt]{$ab$}(1.32,.22);
+\draw[warm,line width=1.25pt] (1.32,.22)--node[above,inner sep=1pt]{$bc$}(1.68,.22);
+\draw[warm,line width=1.25pt] (1.11,-.21)--node[below,inner sep=1pt]{$ac$}(1.68,-.21);
+\foreach \q in {0,1,2} {\node[graytext] at (\q,-.27){\small $\q$};}
+\end{tikzpicture}
+\end{center}
+\figcap{The three indicated open intervals for the opposite edges all lie between $r_a+1$ and $r_c+1$.}
+Consequently the three edge residues for $abc$ lie in an arc of length less than $1$, contradicting the assertion.
+
+\newpage
+\heading{3}{Three changes and the sectors of an edge}
+
+It remains to restrict the three-change vertices. Select any required number of these vertices and retain their sign functions from the original set. We never need to recover those functions by recomputing them on the subset.
+
+Choose the zero of directions generically. No mark lies on an integer ray and no change lies at a sample. This excludes just finitely many choices. Define
+\[
+             a=1-b/2,\qquad w_v(i)=s_v(i+a),\quad i\in\mathbb Z.
+\]
+Thus the samples are integers for $T=11$ and half-integers for $T=6$. The word is determined by its first $T$ bits, since $w_v(i+T)=-w_v(i)$. Changes more than $b$ apart are counted faithfully by the samples. A run contributes at least $b$ consecutive equal letters.
+
+\topic{Allowed sectors}
+Call $(i,i+1)$ sector $i$ modulo $2T$. If $p\to q$ points into sector $i$, then
+\[
+  w_p(i)=+,\qquad w_q(i)=-.
+\]
+For $b=2$ the same signs also hold at $i+1$. These tests follow from the mark neighborhoods of radius greater than $b/2$. In particular distinct points have distinct words. For each ordered pair keep all sectors passing the tests. The reverse pair has the same list shifted by $T$.
+
+\topic{Two geometric restrictions}
+First, around a directed triangle the cyclic gaps between its three edge directions are the exterior angles, possibly in reverse order. Each is strictly between $b$ and $T$. Replacing directions by their sector indices changes each gap by less than $1$. Therefore, after sorting the three indices on the circle of $2T$ sectors, every cyclic gap is in the integer interval $[b,T]$.
+
+Second, for a direction $\theta$ write $p\prec_\theta q$ if the projection of $p$ onto the unit normal obtained by a positive quarter-turn from $\theta$ is smaller than that of $q$. At integer $\theta$ there are no ties. With $p\to q$ in sector $i$ we have
+\[
+          p\prec_j q \ \Longleftrightarrow\
+          i\in\{j,j+1,\ldots,j+T-1\}\pmod {2T}.                  \tag{2}
+\]
+This follows by taking the sign of the sine of the angle from the reference direction to the edge. The two projections coincide once during the half-turn and then exchange order. We will use the position of that crossing inside the sector.
+
+
+\newpage
+\heading{4}{Ordering the fractions within sectors}
+
+Put a node $(v,i)$ at each sampled change $w_v(i-1)\ne w_v(i)$, with $i$ taken modulo $T$. The actual change occurs at
+\[
+          i-b/2+\tau_{v,i},\qquad 0<\tau_{v,i}<1 .
+\]
+Indeed the left sample is at $i-1+a=i-b/2$. The fractions repeat after a half-turn. We draw arrows that must strictly increase the fraction.
+
+\topic{The two arrow rules}
+If both nodes exist at one vertex, draw $(v,i)\to(v,i+b)$. The elapsed angle between the changes exceeds $b$, which proves the inequality.
+
+Now suppose that $p\to q$ has direction $i+x$ with $0<x<1$. We may reverse the edge to work with $0\le i<T$. For each $u=p,q$ or $p\prec_i u\prec_i q$ and for each $v\in\{p,q\}$, draw
+\[
+          (u,i)\longrightarrow(v,i+b)
+          \quad\text{whenever both nodes exist}.                \tag{3}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.21cm,y=.78cm]
+\draw[graytext,->] (0,0)--(7.1,0) node[right] {$\theta$};
+\foreach \x/\v in {0/i,4.45/i+x,6/i+1}{
+  \draw[graytext,dashed] (\x,0)--(\x,3.04);
+  \node at (\x,-.35) {$\v$};
+}
+\draw[blue,very thick] (0,.42)--(6,2.58);
+\draw[blue,very thick] (0,2.84)--(6,1.74);
+\draw[warm,very thick] (0,1.17)--(6,1.62);
+\node[left,blue] at (0,.42) {$p$};
+\node[left,blue] at (0,2.84) {$q$};
+\node[left,warm] at (0,1.17) {$u$};
+\fill[ink] (4.459,2.025) circle (2pt);
+\fill[warm] (2.632,1.367) circle (2pt);
+\draw[warm,densely dotted] (2.632,1.367)--(2.632,0);
+\node[warm] at (2.632,-.35) {$i+y$};
+\end{tikzpicture}
+\end{center}
+\figcap{Schematic projection orders. The two blue projections meet at $i+x$. A point originally between them must meet one of them earlier. Only the order of the events matters.}
+
+\textbf{Proof of (3).} For an endpoint $u$ there is a mark at $i+x$, using either sign. For an intermediate $u$, continuity gives a crossing with one endpoint at $i+y$ with $0<y<x$. All three projections cannot coincide, since the three points are noncollinear. This crossing gives a mark at $u$. Use $y=x$ for an endpoint.
+
+The signed distance from the change at $(u,i)$ to its mark is $b/2+y-\tau_{u,i}$. This is greater than $-b/2$ and its absolute value exceeds $b/2$. Hence $\tau_{u,i}<y$. In the reverse calculation at $v$, the change at $(v,i+b)$ follows the mark by $b/2+\tau_{v,i+b}-x$, giving $x<\tau_{v,i+b}$. We have proved
+\[
+            \tau_{u,i}<y\le x<\tau_{v,i+b}.
+\]
+In particular the arrow graph has no directed cycle.
+
+
+\newpage
+\heading{5}{A circular table for the $9\pi/11$ threshold}
+
+Assume there are at least 21 vertices with three changes, and choose 21. With $T=11$ and $b=2$ there are just 154 possible words. Enumerate the $2^{11}$ initial strings and extend each by its complement. Require six cyclic changes with no adjacent changes. Call two distinct words compatible if their ordered pair has at least one allowed sector. Reversing the pair shifts its sectors by $11$, so compatibility is symmetric.
+
+\topic{Seven seeds give 22 columns}
+Write plus as one and store sample $0$ in the low bit. Start with the integers
+\[
+               12,\quad1150,\quad1662,\quad1048,\quad1592,\quad1560,\quad1080 .
+\]
+For column $i$ rotate their extended 22-bit words right by $15i$ places modulo $22$. The program checks that the columns contain the 154 words exactly once. It also checks directly that words in columns of cyclic distance more than three are always compatible. Thus it suffices to remember three columns when inserting the next one.
+
+Within each column use a seven-bit mask for a mutually compatible subset, with the first seed in the low bit. Take a state to be a compatible triple of consecutive masks $(a,b,c)$. A step to $(b,c,d)$ is legal if all pairs in the four columns are compatible. Direct tabulation gives
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Usable masks in one column, including the empty mask & 27\\
+States & 730\\
+Directed steps & 2,854\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every required family gives a closed walk of 22 steps. Column shifts preserve the tests, since they rotate all directions together. Thus we may start at a state $o$ with lexicographically maximal key $(|a|+|b|+|c|,a,b,c)$, where $|a|$ counts set bits. Ties need no reduction.
+
+\topic{A bound for completing a walk}
+Restrict all states to keys at most that of $o$. Write $w(u)$ for the number of bits in the first mask of $u$. Set $B_0(o)=0$ and $B_0(u)=-\infty$ otherwise, and use
+\[
+       B_t(u)=w(u)+\max_{u\to v} B_{t-1}(v).
+\]
+This is the maximum number of points on a path of $t$ steps back to $o$, counting the first column at each departure. Prune when this bound, plus the columns already left behind, is less than 21. The implementation uses $-1000$ for impossibility, safely below any total even after adding $22\cdot7$.
+
+\newpage
+\heading{6}{Testing the walks}
+
+The program \texttt{thirds.cpp} checks the geometry as the list grows. The first state supplies three masks. Each of 19 further steps appends its last mask. At that point the three remaining steps to the origin are forced by overlapping masks. The bound $B_3$ checks that this closure exists.
+
+\topic{Testing a partial list}
+For each unordered pair, keep a set of possible sectors in one orientation. Reverse directions by shifting the sector index by $11$. Apply both of the following tests to the selected words alone.
+\begin{enumerate}
+\item On each triangle, keep only the sector choices occurring in some triple that passes the cyclic gap test on page 4. Repeat until nothing changes. An empty set rules out this list.
+\item By (2), all remaining sectors of a pair may imply the same relative order in a given projection. Record all such forced comparisons. Build the arrow graph using the single-vertex rule and (3) for pairs with a single sector left. For intermediate points in (3) use only forced comparisons. A cycle rules out this list.
+\end{enumerate}
+For cycle detection, repeatedly remove nodes with no incoming arrow. The arrows go up two layers modulo $11$, and every cycle visits all layers since $\gcd(2,11)=1$. An empty layer therefore ends the cycle test successfully. If a complete sweep removes nothing and nodes remain, a cycle exists.
+
+\topic{Testing the final lists}
+At 21 words the graph has exactly $63$ nodes. Compute its transitive closure. For every remaining sector choice of each pair, compute the extra arrows required by that choice using the forced comparisons. If any extra arrow closes an existing path to a cycle, delete the choice. Repeat the tests to stability.
+
+Finally, pin a single sector for one pair at a time and repeat the preceding tests. Failure deletes that sector from the unpinned list. Repeat until a contradiction or no further deletion. All these operations preserve every actual realization, since the chosen directions of a realization always supply witnesses for its triangle tests and satisfy all its strict comparisons.
+
+\topic{Result}
+The walk enumeration visits \totalA{} nodes. It sends \testsA{} lists to the final tests, with repetitions allowed. None survives. The program also checks the partial-list test on 20 three-change words from a 32-point configuration. The exclusion proves $n_3\le20$, hence $|P|\le32$.
+
+
+\newpage
+\heading{7}{A Boolean exclusion for the $5\pi/6$ threshold}
+
+Here $T=6$, $b=1$. Each initial six-bit word with exactly three changes in a half-turn is specified by a starting sign and three change positions, so there are $2\binom63=40$ words. Suppose at least $\targetB$ of them occur. We describe a satisfying assignment to the formula produced by \texttt{six.py}. We need only this direction.
+
+\topic{Words and projection orders}
+Mark the words present. A sequential count bounds the number absent by $40-\targetB$. For each prefix mark bit $j$ of its counter if at least $j$ words are absent in that prefix.
+
+For each integer $i$ from $0$ to $5$ take a strict total order of all words, extending the actual projection order of the selected points. Insert unused words anywhere. A Boolean comparison for each pair fixes the order in one direction and its negation fixes the reverse. The two clauses per triple exclude the two possible directed triangles, exactly enforcing transitivity. Order $i+6$ is the reverse of order $i$.
+
+For a present pair choose the actual crossing sector $i$ modulo six. Orient the edge $p\to q$ so the plus endpoint $p$ points toward $q$ in sector $0\le i<6$. Equation (2) gives $p\prec_j q$ up to and including $j=i$ and $q\prec_j p$ thereafter through $j=5$. The clauses enforce these comparisons. Different sector choices force different comparisons. For absent pairs disable every sector.
+
+\topic{A small integer for each change}
+Enable the arrows of page 5. They go from layer $i$ to $i+1$ modulo six. Give each node the largest number of entrances to layer zero along any directed path ending there, where an entrance is a step from layer five to layer zero. Include the empty path with value zero.
+
+This integer exists by acyclicity. It is at most the number of possible nodes in layer zero, which is $2\binom52=20$, since no path can enter one node twice. It never decreases on an arrow and increases strictly on each entrance. Use 20 unary bits for the thresholds $1,\ldots,20$. For a strict step the target's first bit is true, the source's last bit is false, and each earlier bit of the source implies the next bit of the target. These are exactly the rank comparisons in the formula.
+
+This calculation uses the projection orders and the arrows. It does not need the triangle gap test or any side-length information.
+
+\newpage
+\heading{8}{Symmetry, verification and sharpness}
+
+\topic{Symmetry of the second calculation}
+A change of coordinate system by a whole number of angular units or a reflection permutes the 40 words. In zero-based numbering the transformed word is $i\mapsto w(s\pm i)$ for a shift $s$ modulo 12. Half-integer samples go to half-integer samples. The original point set can therefore be placed so the presence vector is lexicographically largest among all these images. Any fixed ordering of the 40 coordinates works.
+
+For each image, the clauses exclude a first differing coordinate with an absent original and a present image. The auxiliary continuation bit can be set precisely when all coordinates compared so far agree. Thus the symmetry clauses admit our chosen orientation. No comparison of auxiliary variables between different orientations is needed.
+
+\topic{Result}
+The resulting formula has \variablesB{} variables and \clausesB{} clauses. CaDiCaL 2.1.2 produced a binary LRAT certificate, checked independently with \href{https://github.com/lammich/lrat_isa/tree/99b832b501f473f7890f20b99755b5ace86eae48}{Lammich's Isabelle-verified \texttt{lrat\_isa}}. This proves the formula unsatisfiable. The reduction from geometry is given above. Consequently $n_3\le\the\numexpr\targetB-1\relax$ and $|P|\le\the\numexpr\lowB-1\relax$.
+
+\topic{Upper bounds}
+For $64$ points use all sums of six binary displacements, of lengths $1,\ep,\ldots,\ep^5$ along $j\pi/6$ for $0\le j<6$. As $\ep\to0^+$ the first differing digit determines the limiting direction of each ray. From a fixed point the same digit cannot give opposite directions. Thus every limiting angle is at most $5\pi/6$.
+
+For $40$ points put $u=\pi/11$. At the centers $(-\cos u,0)$, $(\cos u,0)$ and $(0,\sin u)$ take binary displacements starting at length $\ep$ with ratio $\ep$. Use $3u,5u,7u,9u$ at the left, their reflections in the vertical axis at the right, and $3u,5u,7u$ at the apex. This gives $16+16+8$ points. At the left the rays to the other centers tend to $0,u$, and at the apex to $-u,\pi+u$. Comparing these with the internal directions in either orientation gives at most $9u$ at every vertex. Deletion supplies the smaller sizes.
+
+\topic{References}
+{\small
+[1] B. Sendov, \href{https://doi.org/10.1007/BF01874605}{Minimax of the angles in a plane configuration of points}, \emph{Acta Math. Hungar.} \textbf{69} (1995), 27--46.\par
+[2] E. Yoo, \href{https://github.com/yooeonwoo/erdos-504-sendov-lean/tree/6337ae271a3150a90953e281a066e7e88f03abed}{Erdős problem 504 on the minimax angle}, 2026. See the upper bounds and the discussion of Lemma 4.1 in the README.\par
+[3] Draconitic Labs, \href{https://github.com/draconitic-labs/lean-minimax-angles/tree/a4a73776595e30995dd9edcc77b0f601fbe04d4a/five}{Minimax angles for 17 through 32 points}, 2026.\par
+}
+\end{document}

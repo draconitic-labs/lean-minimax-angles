@@ -1,4 +1,6 @@
-# Minimax angles for nine through thirty-two points
+# Minimax angles for 9 through 64 points
+
+The [sixth interval](six/) has sharp guarantees of $9\pi/11$ for 33 through 40 points and $5\pi/6$ for 41 through 64. The [nine-page proof](six/angles.pdf) bounds the number of points of each of three types. Two of the bounds are geometric. The third uses finite searches.
 
 The [fifth interval](five/) has sharp guarantees of 140° for 17 through 20 points and 144° for 21 through 32. The [proof](five/angles.pdf) uses a finite search and an independently checkable SAT certificate.
 
