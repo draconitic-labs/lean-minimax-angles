@@ -1,0 +1,224 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scale=0.93]{tgheros}
+\usepackage{amsmath,amssymb,microtype,booktabs,tikz}
+\usepackage[letterpaper,top=1.02in,bottom=1in,left=1.06in,right=1.06in,headheight=24pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162B3C}
+\definecolor{blue}{HTML}{146B6C}
+\definecolor{warm}{HTML}{AB4221}
+\definecolor{graytext}{HTML}{536575}
+\definecolor{rulegray}{HTML}{BEC9CB}
+\hypersetup{pdftitle={Minimax angles for 17 through 32 points},colorlinks=true,urlcolor=blue,linkcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{graytext}DISCRETE GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{graytext}MINIMAX ANGLES}
+\fancyfoot[R]{\sffamily\small\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\heading}[2]{\noindent{\sffamily\bfseries\color{blue}\large #1\hspace{.65em}}{\sffamily\bfseries\Large #2}\par\smallskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{blue}#1}\par\nobreak}
+\newcommand{\figcap}[1]{\par\noindent{\small\color{graytext}#1}\par}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\LARGE Minimax angles for 17 through 32 points}\par
+{\sffamily\color{graytext}Erdős problem 504 \quad $\cdot$ \quad The fifth dyadic interval}\par
+\medskip
+For a finite set $P$ of distinct points in the Euclidean plane, put
+\[
+  A(P)=\max_{x,y,z\text{ distinct in }P}\angle xyz,
+  \qquad \alpha_N=\inf_{|P|=N} A(P).
+\]
+The angle takes values in $[0,\pi]$. A collinear triple gives $A(P)=\pi$.
+
+\textbf{Theorem.} The following guarantees are sharp.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Number of points & $\alpha_N$ & Degrees \\
+\midrule
+$17\le N\le 20$ & $7\pi/9$ & $140^\circ$ \\
+$21\le N\le 32$ & $4\pi/5$ & $144^\circ$ \\
+\bottomrule
+\end{tabular*}
+\end{center}
+The values are those predicted by Sendov [1]. A difficulty in the proof of his general lower bound is documented in [2]. The two upper bounds are available independently, with Lean proofs [2]. By monotonicity under deletion, it suffices to exclude a 17-point set with $A(P)<140^\circ$ and a 21-point set with $A(P)<144^\circ$. We give separate finite computations for these exclusions. Both start with the same encoding of the directions at a point. The conclusions concern this interval alone.
+
+\topic{Exterior gaps}
+Measure directions modulo $2T$, in units of $\pi/T$. Write $b$ for a forbidden separation and suppose
+\[
+   A(P)<(1-b/T)\pi.
+\]
+We use $(T,b)=(9,2)$ and $(5,1)$. At each point $v$, mark on the circle of directions a plus for each ray $v\to w$ and a minus for its reverse. Every plus is at circular distance strictly greater than $b$ from every minus. This follows from the angle bound for two distinct neighbors, and from $T>b$ for the two marks of a single neighbor.
+
+For three points $a,b,c$, sort the directions of the directed boundary
+$a\to b$, $b\to c$, $c\to a$ around the circle. The three cyclic gaps are the three exterior angles in some order. This holds in either orientation since reversing the traversal negates all three vectors. Consequently each gap $g$ satisfies
+\[
+                         b<g<T. \tag{1}
+\]
+The computations only impose necessary conditions. In particular they impose no side lengths.
+
+\newpage
+\heading{1}{Encoding a point by signs}
+
+Color each mark by its sign. Between consecutive marks of the same sign extend that color throughout. Between unlike consecutive marks change color at their midpoint. This gives a sign function $s_v$ with
+\[
+       s_v(t+T)=-s_v(t).
+\]
+The convention exactly at a change will not matter. Each mark has the same color throughout a neighborhood of radius strictly greater than $b/2$. Each maximal interval of one color contains a mark, so successive changes are more than $b$ apart.
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1cm]
+\foreach \x/\y/\c in {0/1.033/blue,1.033/2.7/warm,2.7/4.367/blue,4.367/6.033/warm,6.033/7.7/blue,7.7/9.367/warm,9.367/10/blue}{
+  \draw[line width=3pt,\c] (\x,0)--(\y,0);
+}
+\foreach \x in {1.033,2.7,4.367,6.033,7.7,9.367}{
+  \draw[graytext,thin] (\x,-.15)--(\x,.15);
+}
+\foreach \x/\z/\c in {.2/+/blue,1.867/-/warm,3.533/+/blue,5.2/-/warm,6.867/+/blue,8.533/-/warm}{
+  \fill[\c] (\x,0) circle(2.25pt);
+  \node[\c] at (\x,.4) {$\boldsymbol{\z}$};
+}
+\foreach \m/\z in {0/+,1/-,2/-,3/+,4/-,5/-,6/+,7/+,8/-,9/+}{
+  \draw[rulegray,thin] (\m,-.35)--(\m,-.7);
+  \node at (\m+.5,-.53) {$\z$};
+  \fill[ink] (\m+.5,-.22) circle(1.1pt);
+}
+\draw[rulegray,thin] (10,-.35)--(10,-.7);
+\foreach \m in {0,5,10}{
+ \node[graytext,font=\small] at (\m,-.96) {$\m$};
+}
+\end{tikzpicture}
+\end{center}
+\figcap{Three rays spaced $120^\circ$ apart and their antipodes, in units of $\pi/5$. The dots below the line sample the sector centers. The second half of the sign word is the complement of the first.}
+
+Choose the angular origin generically. No ray lies on an integer sector boundary and no sample is at a color change. Only finitely many rotations are excluded. The number of changes in a half-turn is odd by antipodality and strictly less than $T/b$. In both calculations it is therefore either one or three.
+
+\topic{The 17-point sampling rule}
+For $T=9$ take samples at the integers. Each run contains at least two consecutive samples since it has length greater than two. A ray $a\to b'$ in the sector $(t,t+1)$ forces plus signs at $a$ and minus signs at $b'$ at both $t$ and $t+1$. In particular distinct points have distinct words. Counting the $2T$ transitions cyclically recovers the actual changes because no two lie between consecutive samples.
+
+A point with one change per half-turn has all rays strictly inside a semicircle. A line through it puts all other points in one open half-plane, so it is a vertex of the convex hull. If the hull has $h$ vertices, each exterior angle is greater than $2$ and their sum is $18$. Thus $h\le8$, and at least nine of our points have three changes per half-turn.
+
+\topic{The 21-point sampling rule}
+For $T=5$ take samples at $j+1/2$. A ray in $(j,j+1)$ has its color at the center, so its endpoints have opposite signs there. Here too the words are distinct and count the actual changes. Of the $2^5$ possible half-words, the two alternating ones have five changes and cannot occur.
+
+\newpage
+\heading{2}{The 17-point search}
+
+Represent the 18 sampled signs as bits, with one for plus. We have 18 possible one-change words and 60 three-change words. These counts follow by enumerating the $2^9$ half-words, appending the complement and testing the number of changes and the minimum run length.
+
+For a pair $a,b'$ let $D(a,b')$ contain the indices $t$ for which $a$ has two plus signs and $b'$ two minus signs at $t,t+1$. Reversing the pair shifts $D$ by 9. All pairs in a family must have nonempty $D$. We enumerate such families of three-change words in increasing order of their indices, retaining one representative under common rotations and reflections of the sample grid. We then try \emph{every} compatible one-change extension of the required size. No symmetry of an individual extension is assumed.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Three-change & Families & Orbits & Surviving & Extensions & Full tests \\
+words & & & orbits & per orbit & \\
+\midrule
+13 & 0 & 0 & 0 & --- & 0 \\
+12 & 2 & 1 & 0 & 1,782 & 0 \\
+11 & 1,032 & 35 & 0 & 1,386 & 0 \\
+10 & 17,178 & 494 & 102 & 540 & 55,080 \\
+9 & 115,532 & 3,272 & 891 & 81 & 72,171 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figcap{An orbit survives when the three-change words alone pass the interval test below. The column of extensions counts families of one-change words before combining them with a surviving orbit. A family of more than thirteen would contain one of size thirteen.}
+
+\topic{Trimming sectors}
+For a triangle, choose sectors from its three current sets, reversing the last side so that the directions follow the boundary. Sort the sector indices on the circle. Their three integer gaps must be in $[2,9]$ by (1), since subtracting two offsets changes a gap by less than one. Delete sectors belonging to no such choice on that triangle. Repeat over the triangles until stable. Any empty set excludes the family. A real configuration survives each deletion because its own three indices remain a witness.
+
+\topic{Selecting intervals}
+Merge successive remaining sectors of each pair into an open interval, also across the origin. We can include the internal integer boundaries because this only enlarges the search. Branch over one interval for each unordered pair. The three directed intervals along any triangle boundary are pairwise disjoint modulo $18$. Indeed, at a shared vertex a common sector would require both signs at the same sample. Thus their cyclic order is fixed once they are chosen.
+
+\newpage
+\heading{3}{Checking an interval choice}
+
+Write $m$ for the number of unordered pairs and $p=m+1$. For each chosen interval $(l_i,u_i)$, unwrapped so $l_i<u_i$, let $x_i$ denote the direction in ticks of size $1/p$. It suffices to consider integers
+\[
+                   p l_i+1\le x_i <p u_i.
+\]
+To see this, replace each distinct fractional part of a direction by its rank divided by $p$, starting with rank one. The fractional parts of all actual directions are nonzero. This preserves all strict comparisons of two directions with integer shifts, including all the comparisons in (1). The reverse of a ray differs by an integer half-turn and has the same fractional part.
+
+\topic{The two edges from a gap}
+Put the chosen directed intervals of a triangle in cyclic order by their left endpoints. Account for the reversal of the third side and for wrapping at the origin by integer shifts. A successive gap then has the form
+\[
+             (x_j-x_i)/p+d
+\]
+with $d$ an integer. Equation (1) gives the two lower bounds
+\[
+ \begin{split}
+  x_j&\ge x_i+(2-d)p+1,\\
+  x_i&\ge x_j+(d-9)p+1.
+ \end{split}
+\]
+When just two intervals are assigned, either circular distance is strictly between 2 and 16. Using 16 in place of 9 for the chosen directed distance is a valid early test. The inequalities use no approximations.
+
+\topic{Infeasibility}
+Initialize every assigned variable to its interval lower bound. For every inequality $x_j\ge x_i+c$, raise $x_j$ to that bound if necessary. Reaching an excluded upper endpoint is a contradiction. So is a change on the $m$th complete pass. Indeed, without a positive-weight cycle a longest path from the initial bounds can be chosen simple, with at most $m-1$ edges. A positive-weight cycle contradicts the sum of its inequalities.
+
+The complete calculation is in \texttt{seventeen.rs}. Each rejected partial assignment rules out all its extensions. All 127,251 full families in the table are excluded. For comparison, the program first accepts a family of sixteen words obtained from four successive binary displacements at angles $j\pi/4$ for $j=0,1,2,3$. The control plays no part in the exclusion.
+
+It follows that $\alpha_{17}\ge 7\pi/9$.
+
+
+\newpage
+\heading{4}{A Boolean obstruction for 21 points}
+
+We now use $T=5$, $b=1$. The sample at $j+1/2$ gives bit $j$. A word $a$ has a \emph{switch} $(a,j)$ if bits $j-1$ and $j$ differ, using the complementary extension across a half-turn. The actual color change at this switch has direction
+\[
+                j-\tfrac12 + X_{a,j},\qquad 0<X_{a,j}<1.
+\]
+Its offset $X_{a,j}$ repeats after a half-turn, so the switch index is taken modulo five. Consecutive switches satisfy $X_{a,j}<X_{a,j+1}$ because consecutive changes are more than one unit apart.
+
+\topic{The order of switches}
+There are $10\cdot 1+20\cdot 3=70$ possible switches across all the words. Choose a strict total order extending every strict comparison of the offsets for present words. Break ties arbitrarily and insert unused switches arbitrarily. A Boolean variable records the order of each pair. Excluding both directed cycles on every triple enforces transitivity.
+
+\topic{Ray offsets}
+A chosen sector $t$ for a ray from $a$ to $b'$ means its direction is $t+f$, with $0<f<1$. We must have a plus at $a$ and a minus at $b'$ in sector $t$. Put $j=t\bmod 5$. For either endpoint $q\in\{a,b'\}$ we have
+\[
+   X_{q,j}<f\quad\text{if }(q,j)\text{ exists},\qquad
+   f<X_{q,j+1}\quad\text{if }(q,j+1)\text{ exists}. \tag{2}
+\]
+Indeed, the switch before the sample is at $t-1/2+X_{q,j}$, and the switch after it is at $t+1/2+X_{q,j+1}$. Each is at distance strictly greater than $1/2$ from the mark. The sample and mark are on the same side of either switch since the arc between them has the color of the mark.
+
+For every ray option $x$ in sector $t$ and every switch $h$ with index $j$, introduce a flag $B(x,h)$. In a real configuration set it to true if the ray option is chosen, the switch is present and $X_h<f_x$. Hence a chosen option sets its entering flags, and any true flag on it places $h$ before every exiting switch in (2).
+
+\topic{Transferring a flag}
+If successive triangle directions $p,q$ have sector gap five, the actual gap is $5+f_q-f_p$. By (1) we have $f_q<f_p$. Both sector indices are equal modulo five, so every true flag $B(q,h)$ implies $B(p,h)$. This transfers comparisons between switches at different points of the configuration.
+
+\newpage
+\heading{5}{The certificate and the upper bounds}
+
+The generator \texttt{directions.py} uses one variable per word to specify which points are present. A sequential count forbids more than nine absences. For each prefix, set its $j$th counter bit when at least $j$ words in it are absent. For a pair of present words exactly one permitted sector is selected. An absent endpoint disallows every sector of the pair. For each triangle of words and each combination of sector choices we reverse the last side and sort the three directed sector indices.
+\begin{itemize}
+\item A cyclic sector gap outside $[1,5]$ forbids the combination, by (1).
+\item A gap of five activates the flag transfer on the previous page. An auxiliary variable shared by all occurrences of the same ordered pair of options enforces these implications.
+\end{itemize}
+Thus any 21-point counterexample would satisfy the generated formula. We need only this direction of the reduction.
+
+\topic{Finite check}
+The DIMACS instance has 42,204 variables and 504,975 clauses. The supplied binary LRAT certificate derives the empty clause. It was generated by CaDiCaL 2.1.2 and checked separately by \href{https://github.com/lammich/lrat_isa/tree/99b832b501f473f7890f20b99755b5ace86eae48}{Lammich's Isabelle-verified \texttt{lrat\_isa}}. This last check establishes unsatisfiability of the formula. The reduction from geometry and the separate 17-point calculation are the arguments above. Instructions and file digests accompany the source. The conclusion is $\alpha_{21}\ge4\pi/5$.
+
+\topic{Sharpness}
+For $N\le32$ use binary displacements of successively smaller sizes along the five lines at $j\pi/5$, $0\le j<5$. The leading displacement of each difference gives its limiting direction. The largest angle tends to $4\pi/5$. For $N\le20$ use the three centers $(-\cos u,0),(\cos u,0),(0,\sin u)$ with $u=\pi/9$. At the left center use successive binary displacements along $3u,5u,7u$, at the right their reflections, and at the apex along $3u,5u$. This gives $8+8+4$ points. At each center the limiting directions, including the two other centers, have maximum angular separation $7u$. Opposite rays from a single binary level cannot both occur at the same point. The upper bounds follow by taking the scale ratio to zero and deleting points. See [2] for a formal proof. Together with the two exclusions this proves the theorem.
+
+\topic{References}
+{\small
+[1] B. Sendov, \href{https://doi.org/10.1007/BF01874605}{Minimax of the angles in a plane configuration of points}, \emph{Acta Math. Hungar.} \textbf{69} (1995), 27--46.
+
+[2] E. Yoo, \href{https://github.com/yooeonwoo/erdos-504-sendov-lean/tree/6337ae271a3150a90953e281a066e7e88f03abed}{Erdős problem 504 on the minimax angle}, 2026. See \texttt{SendovBounds}, \texttt{OddConstruction} and \texttt{Counterexamples}.
+}
+\end{document}

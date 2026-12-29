@@ -1,4 +1,8 @@
-# Minimax angles for nine through sixteen points
+# Minimax angles for nine through thirty-two points
+
+The [fifth interval](five/) has sharp guarantees of 140° for 17 through 20 points and 144° for 21 through 32. The [proof](five/angles.pdf) uses a finite search and an independently checkable SAT certificate.
+
+## Lean proofs for nine through sixteen points
 
 Every set of nine points in the plane determines an angle of at least $5\pi/7$. With eleven points the guarantee rises to $3\pi/4$. The two thresholds are sharp.
 
